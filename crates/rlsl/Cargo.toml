@@ -21,14 +21,17 @@ fxhash.workspace = true
 log.workspace = true
 
 # Stream compression between rlsl inlets and outlets (see `compress`). Off by default: the
-# core then has no C dependency and behaves on the wire exactly as before.
-zstd = { version = "0.14", optional = true }
+# core then behaves on the wire exactly as before. Pure Rust (no C library); its frames are
+# standard zstd, so peers on the C library interoperate.
+structured-zstd = { version = "=0.4.4", optional = true, default-features = false, features = [
+    "std", "hash", "kernel-scalar", "kernel-sse", "kernel-bmi2", "kernel-avx2", "kernel-neon",
+] }
 # DNS-SD (Bonjour / Avahi) announcements and browsing, for the `mdns` feature. No async runtime.
 mdns-sd = { version = "0.21", optional = true, default-features = false }
 
 [features]
 default = []
-compression = ["dep:zstd"]
+compression = ["dep:structured-zstd"]
 # A standard NTP server and client (see `ntp`): serve this machine's clock to devices that only
 # speak NTP, and map LSL time stamps onto an NTP server's UTC. Off by default; no dependencies.
 ntp = []
@@ -51,6 +54,8 @@ libc = "0.2"
 [dev-dependencies]
 criterion.workspace = true
 anyhow.workspace = true
+# Only to check that peers still on the C library and this one understand each other.
+zstd = "0.14"
 
 [[bench]]
 name = "sample_bench"

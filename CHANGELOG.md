@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.3] — 2026-12-01
+
+### Changed
+
+- **Stream compression without a C library.** The `compression` feature (and `rlsl-iroh`'s zstd
+  modes) use `structured-zstd`, a pure-Rust zstd, instead of `zstd`, which builds the C library.
+  The streams are standard zstd: peers on 0.1.2 and this version understand each other in both
+  directions (a test checks it sample by sample against the C library). `structured-zstd` is
+  pinned to `=0.4.4`, because the encoder is moved between threads on the strength of how that
+  version works (see `SendEncoder` in `compress.rs`).
+- `rlsl-iroh`: a zstd chunk that would decompress past 64 KiB is refused before it is decoded
+  whole.
+
 ## [0.1.2] — 2026-11-17
 
 ### Fixed
@@ -440,7 +453,8 @@ Nothing below changes what existing code gets: `local_clock()`, `time_correction
 ### Known Gaps
 - mDNS/Bonjour discovery not implemented (LSL uses UDP multicast as primary discovery)
 
-[Unreleased]: https://github.com/eugenehp/rlsl/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/eugenehp/rlsl/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/eugenehp/rlsl/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/eugenehp/rlsl/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/eugenehp/rlsl/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/eugenehp/rlsl/compare/v0.0.9...v0.1.0

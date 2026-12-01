@@ -270,12 +270,21 @@ fn decompress_lz4(data: &[u8], uncompressed_len: usize) -> Option<Vec<u8>> {
 }
 
 fn compress_zstd(data: &[u8], level: i32) -> Vec<u8> {
-    zstd::bulk::compress(data, level).unwrap_or_else(|_| data.to_vec())
+    structured_zstd::encoding::compress_slice_to_vec(
+        data,
+        structured_zstd::encoding::CompressionLevel::from_level(level),
+    )
 }
 
 fn decompress_zstd(data: &[u8]) -> Option<Vec<u8>> {
-    // zstd frame carries its own uncompressed size
-    zstd::bulk::decompress(data, 65536).ok()
+    use std::io::Read as _;
+    // a chunk is at most 64 KiB (`u16` lengths); refuse anything that says more
+    let mut out = Vec::new();
+    structured_zstd::decoding::StreamingDecoder::new(data)
+        .take(65537)
+        .read_to_end(&mut out)
+        .ok()?;
+    (out.len() <= 65536).then_some(out)
 }
 
 fn compress_snappy(data: &[u8]) -> Vec<u8> {

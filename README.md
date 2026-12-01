@@ -95,7 +95,7 @@ clock minus the local one, and `PROC_CLOCKSYNC` adds what the caller last measur
 behaviour instead — the machine clock, liblsl's sign, automatic synchronisation — build with
 
 ```toml
-rlsl = { version = "0.1.2", features = ["liblsl-defaults"] }
+rlsl = { version = "0.1.3", features = ["liblsl-defaults"] }
 ```
 
 or choose each at run time (`LSL_CLOCK=system`, `clock_offset()`, `set_clock_sync(true)`).
@@ -129,7 +129,7 @@ can ask an rlsl outlet for a compressed feed — about 70 % of the bytes for an 
 for bit the same values:
 
 ```toml
-rlsl = { version = "0.1.2", features = ["compression"] }
+rlsl = { version = "0.1.3", features = ["compression"] }
 ```
 
 ```rust
@@ -150,7 +150,7 @@ devices that only know NTP, or ask any NTP server where this machine's clock sta
 the offset from `local_clock()` to the server's UTC, to put LSL time stamps on absolute time:
 
 ```toml
-rlsl = { version = "0.1.2", features = ["ntp"] }
+rlsl = { version = "0.1.3", features = ["ntp"] }
 ```
 
 ```rust

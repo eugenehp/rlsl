@@ -29,5 +29,7 @@ serde = { workspace = true }
 serde_json = "1"
 base64 = "0.22"
 lz4_flex = "0.11"
-zstd = "0.14"
+structured-zstd = { version = "0.4.4", default-features = false, features = [
+    "std", "hash", "kernel-scalar", "kernel-sse", "kernel-bmi2", "kernel-avx2", "kernel-neon",
+] }
 snap = "1"
